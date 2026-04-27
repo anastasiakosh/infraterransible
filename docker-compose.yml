@@ -16,11 +16,16 @@ services:
       - elasticsearch
 
   logstash:
-    image: docker.elastic.co/logstash/logstash:8.13.0
+    image: docker.elastic.co/logstash/logstash:8.10.2 # Use your specific version
+    container_name: logstash
+    environment:
+      - xpack.monitoring.enabled=false # Disables X-Pack monitoring to prevent connection warnings
     volumes:
-      - ./logstash/pipeline:/usr/share/logstash/pipeline
+      - ./logstash.conf:/usr/share/logstash/pipeline/logstash.conf:ro
     ports:
       - "5044:5044"
+    depends_on:
+      - elasticsearch
 
   app:
     build: ./app

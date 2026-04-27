@@ -1,9 +1,8 @@
-- hosts; servers
+- hosts: servers
   become: yes
-
   tasks:
     - name: Install Docker
-      spt:
+      apt:
         name: docker.io
         state: present
         update_cache: yes
@@ -17,8 +16,15 @@
       git:
         repo: https://github.com/anastasiakosh/infraterransible.git
         dest: /opt/app
+        force: yes
+
+    - name: Copy logstash configuration to remote VM
+      copy:
+        src: ../logstash.conf
+        dest: /opt/app/logstash.conf
+        mode: '0644'
 
     - name: Run app
-      shell: docker compose up -d --build
+      shell: docker compose down && docker compose up -d --build
       args:
         chdir: /opt/app
