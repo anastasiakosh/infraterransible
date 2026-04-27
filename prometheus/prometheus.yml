@@ -1,0 +1,7 @@
+global:
+  scope_interval: 5s
+
+scrape_comfigs:
+  - job_name: "flask"
+    static_configs:
+      - targets: ["app:5000"]
